@@ -1,0 +1,939 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>桃花島月光藍海 | 獨享海景住宿推薦，日出夕陽最佳民宿</title>
+  <meta name="description" content="桃花島月光藍海提供千萬級海景房，讓您迎日出、賞雲海、觀星空。立即預訂享受寧靜、浪漫的海岸假期。">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap');
+    :root{--accent:#1e90ff;--dark:#0b2545;--muted:#667;--radius:14px;--bg:#f7fafc}
+    *{box-sizing:border-box}
+    body{font-family:'Noto Sans TC',sans-serif;margin:0;color:#222;background:var(--bg)}
+    
+    .nav{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px; 
+      background: transparent;
+      transition: background 0.3s ease-out, padding 0.3s ease-out;
+      z-index: 1000;
+    }
+    .nav .wrap-content {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      max-width:1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .nav.nav-scrolled {
+      background: rgba(11,37,69, 0.95);
+      padding-top: 5px;
+      padding-bottom: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .nav.nav-scrolled nav a {
+        font-size: 13px;
+        padding: 3px 8px;
+    }
+    .nav.nav-scrolled .brand svg { 
+        display: none;
+    }
+    .nav.nav-scrolled .brand h1 {
+        font-size: 10px;
+        color: white;
+        opacity: 1;
+    }
+
+    header{
+      padding-top: 100px;
+      background:linear-gradient(180deg, rgba(11,37,69,0.9), rgba(11,37,69,0.5));
+      color:#fff;
+      padding-left: 16px;
+      padding-right: 16px;
+      padding-bottom: 40px;
+      overflow:hidden;
+      position:relative;
+      perspective:1600px;
+      perspective-origin: center center;
+      height: auto;
+    }
+    header::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background-size:cover;
+      background-position:center;
+      z-index:-1;
+    }
+    header[data-bg="0"]::before { background-image:url('nm-sunrise.jpg'); }
+    header[data-bg="1"]::before { background-image:url('nm-sea-of-clouds.jpg'); }
+    header[data-bg="2"]::before { background-image:url('nm-sunset.jpg'); }
+    header[data-bg="3"]::before { background-image:url('nm-starry-sky.jpg'); }
+    .bg-animated::before {
+      animation: pan-3d 60s linear infinite;
+    }
+    
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand h1{font-size:11px;margin:0;font-weight:700;color:white;opacity:1;}
+    .brand-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: width 0.3s ease-out, height 0.3s ease-out;
+    }
+    .nav.nav-scrolled .brand-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    nav ul{list-style:none;display:flex;gap:16px;margin:0;padding:0}
+    nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:500}
+    nav a:hover{background:rgba(255,255,255,0.1)}
+    .hero{
+      max-width:1200px;
+      margin:32px auto 0;
+      padding:24px;
+      background:rgba(0,0,0,0.25);
+      border-radius:12px;
+      position:relative;
+      z-index:10;
+    }
+    .hero .tag{background:rgba(255,255,255,0.18);display:inline-block;padding:6px 12px;border-radius:20px;font-size:14px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:28px;max-width:1200px;margin:32px auto;padding:0 16px}
+    .card{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:0 6px 20px rgba(10,20,30,0.07)}
+    .card h3{margin-top:0;font-weight:600;color:var(--dark)}
+    .news-list li{margin-bottom:14px}
+    .news-list time{display:block;color:var(--muted);font-size:13px}
+    .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+    .room{overflow:hidden;border-radius:12px;background:#fff;display:flex;flex-direction:column}
+    .room-gallery{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;height:180px;overflow:hidden}
+    .room-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+    .room .info{padding:14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .room h4{margin:0 0 8px;font-size:18px;font-weight:600;color:var(--dark)}
+    .sidebar .book-btn{display:block;background:var(--accent);color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:600}
+    .sidebar h3,.sidebar h4{margin-top:0;color:var(--dark)}
+    .map{width:100%;height:220px;border-radius:10px;overflow:hidden}
+    footer{background:#07122a;color:#cbdcec;padding:32px 16px;margin-top:36px}
+    footer .wrap{max-width:1200px;margin:0 auto;display:flex;gap:20px;flex-wrap:wrap}
+    .footer-col{flex:1;min-width:220px}
+    footer h4{margin-top:0;font-weight:600;color:#fff}
+    .booking-form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .booking-form label{font-size:14px;font-weight:600;color:var(--dark)}
+    .booking-form input,.booking-form select,.booking-form textarea{padding:8px;border:1px solid #ccc;border-radius:8px;font-family:inherit}
+    .booking-form button{background:var(--accent);color:#fff;padding:10px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+    .booking-form button:hover{background:#176fcd}
+
+    .addon-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+    }
+    .addon-item input[type="checkbox"] {
+        margin-right: 10px;
+        width: 18px;
+        height: 18px;
+    }
+    .addon-item label {
+        font-weight: 400;
+        color: #444;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .total-display {
+        background: #e6f0ff;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        color: var(--dark);
+        border: 1px solid var(--accent);
+    }
+    .total-amount {
+        font-size: 20px;
+        color: var(--accent);
+    }
+
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+        background: #e6f0ff;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+    .marquee-text {
+        display: inline-block;
+        white-space: nowrap;
+        font-size: 14px;
+        color: var(--dark);
+        font-weight: 500;
+        position: absolute;
+        transform: translateX(50%);
+        will-change: transform;
+    }
+    .marquee-controls {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        gap: 3px;
+        z-index: 10;
+    }
+    .marquee-controls button {
+        background: rgba(255,255,255,0.8);
+        border: none;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+    .marquee-controls button:hover {
+        background: rgba(255,255,255,1);
+    }
+    @media (max-width: 768px) {
+        .marquee-container {
+            height: 24px;
+            margin-bottom: 10px;
+        }
+        .marquee-text {
+            font-size: 12px;
+        }
+        .marquee-controls button {
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+        }
+    }
+
+    @keyframes pan-3d {
+      0% { transform: translateZ(0) rotateY(0deg); }
+      75% { transform: translateZ(0) rotateY(-360deg); }
+      100% { transform: translateZ(0) rotateY(-360deg); }
+    }
+    .timer {
+      position: absolute;
+      top: 20px; 
+      right: 16px;
+      background: transparent;
+      color: white;
+      padding: 0;
+      border-radius: 0;
+      font-size: 14px;
+      z-index: 1200;
+      font-weight: bold;
+      text-align: right;
+    }
+    .image-nav {
+      position: absolute;
+      bottom: 5px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      padding-bottom: 5px;
+    }
+    .image-nav button {
+      background: rgba(255,255,255,0.3);
+      border: none;
+      border-radius: 50%;
+      width: 15px;
+      height: 15px;
+      color: white;
+      font-size: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-nav button:hover, .image-nav button.active {
+      background: rgba(255,255,255,0.7);
+    }
+    .room-gallery a{cursor:zoom-in;display:block}
+    .lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:opacity 0.2s,visibility 0s 0.2s}
+    .lightbox.open{visibility:visible;opacity:1;transition:opacity 0.2s,visibility 0s}
+    .lightbox img{max-width:90%;max-height:90%;margin:auto;box-shadow:0 0 10px rgba(0,0,0,0.5)}
+    .lightbox .close{position:absolute;top:20px;right:30px;font-size:40px;color:#fff;text-decoration:none;z-index:10000;cursor:zoom-out;line-height:1}
+    .lightbox .lightbox-content {
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      max-width: 600px;
+      max-height: 80%;
+      overflow-y: auto;
+      text-align: left;
+    }
+    @media (max-width: 768px) {
+      .lightbox-content {
+        max-width: 90%;
+        padding: 15px;
+      }
+    }
+    .rules-link {
+      color: var(--accent);
+      font-size: 13px;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 8px;
+    }
+    .rules-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      .rules-link {
+        font-size: 12px;
+        padding: 4px 6px;
+      }
+    }
+
+    #intro, #news, #rooms, #reviews, #deals, #transport, #booking { 
+        scroll-margin-top: 125px; 
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding-top: 100px; 
+        padding-bottom: 15px; 
+      }
+      .nav {
+        padding: 10px; 
+      }
+      .nav.nav-scrolled {
+        padding-top: 8px; 
+        padding-bottom: 8px;
+      }
+      .nav.nav-scrolled nav a { 
+        font-size: 14px; 
+        padding: 5px 8px;
+      }
+      .brand {
+        padding-left: 2px;
+      }
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+      .brand h1 {
+        font-size: 12px;
+        max-width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .timer {
+        z-index: 1200;
+      }
+      header[data-bg="0"]::before { background-image:url('nm-sunrise-mobile.jpg'); }
+      header[data-bg="1"]::before { background-image:url('nm-sea-clouds-mobile.jpg'); }
+      header[data-bg="2"]::before { background-image:url('nm-sunset-mobile.jpg'); }
+      header[data-bg="3"]::before { background-image:url('nm-starry-sky-mobile.jpg'); }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .nav .wrap-content {
+        flex-direction: column;
+        align-items: flex-start; 
+        gap: 0; 
+        width: 100%;
+        padding-bottom: 20px; 
+      }
+      .brand {
+        width: 100%; 
+        justify-content: flex-start; 
+        padding-bottom: 5px; 
+      }
+      nav {
+        width: 100%;
+      }
+      nav ul {
+        flex-direction: row;
+        gap: 4px; 
+        justify-content: space-around; 
+        flex-wrap: wrap; 
+        padding: 0 5px; 
+      }
+      nav a {
+        font-size: 13px; 
+        padding: 5px 6px; 
+        border-radius: 6px;
+      }
+      .hero {
+        margin-top: 10px; 
+        padding: 12px; 
+      }
+      .hero h2 {
+        font-size: 18px; 
+        margin-top: 6px;
+        margin-bottom: 2px;
+      }
+      .hero p {
+        font-size: 13px; 
+      }
+      .hero .tag {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+      .timer {
+        top: 15px; 
+        right: 16px;
+      }
+      .image-nav {
+        bottom: 5px;
+        right: 16px;
+      }
+      #intro, #news, #rooms, #reviews, #deals, #transport, #booking { 
+        scroll-margin-top: 160px; 
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="nav">
+    <div class="wrap-content">
+      <div class="brand">
+        <img src="nm-logo1024.png" alt="月光藍海民宿Logo" class="brand-logo">
+        <h1>月光藍海 (TestN..V5.03.009Gr)</h1>
+      </div>
+      <div class="menu-toggle">☰</div>
+      <nav>
+        <ul>
+          <li><a href="#intro">旅宿介紹</a></li>
+          <li><a href="#rooms">房型資訊</a></li>
+          <li><a href="#reviews">口碑好評</a></li>
+          <li><a href="#deals">優惠方案</a></li>
+          <li><a href="#transport">交通指引</a></li>
+          <li><a href="#booking">線上訂房</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <header class="bg-animated" data-bg="0">
+    <div class="timer">00:00</div>
+    <div class="image-nav">
+      <button data-index="0" class="active">1</button>
+      <button data-index="1">2</button>
+      <button data-index="2">3</button>
+      <button data-index="3">4</button>
+    </div>
+    <div class="hero">
+      <span class="tag">海岸民宿</span>
+      <h2 style="margin:8px 0 4px;font-weight:700">桃花島海景住宿推薦：在月光與藍海間，遇見永恆的詩意</h2>
+      <p style="margin:0;color:rgba(255,255,255,0.9)">我們以四境(日出、夕陽、雲海、星空)書寫不朽之美。千萬等級打造溫馨山海景觀居所(桃花島月光藍海)，讓每位旅人~不負此行滿載而歸。</p>
+    </div>
+  </header>
+  <main>
+    <section class="grid" aria-label="主要內容">
+      <div>
+        <article class="card" id="intro">
+          <div class="marquee-container">
+            <span class="marquee-text" id="marquee-text"></span>
+            <div class="marquee-controls">
+              <button id="marquee-prev" title="上一則">◄</button>
+              <button id="marquee-next" title="下一則">►</button>
+              <button id="marquee-pause" title="暫停">⏸</button>
+              <button id="marquee-play" title="繼續" style="display:none;">▶</button>
+            </div>
+          </div>
+          <h3>月光藍海：桃花島海景民宿介紹</h3>
+          <p>「月光藍海」坐落於桃花島海岸線最佳觀景點，每一刻都是自然與心靈的對話。陽光灑落在深藍海面，波光粼粼，寧靜而浪漫。這裡遠離喧囂，迎日出而醒，隨夕陽而眠，雲海之上，仰望星空。我們以千萬等級裝潢，提供進口寢具、獨立衛浴與貼心服務。「月光藍海」誠摯邀約您享受桃花島海景的寧靜及尊榮住宿體驗，尋得屬於自己的永恆片刻。</p>
+        </article>
+        
+        <article class="card" id="news" style="margin-top:18px">
+          <h3>月光藍海民宿最新消息與旅遊資訊</h3>
+          <ul class="news-list">
+            <li>
+              <strong>年度奇景 — 桃花島月光海觀賞預告</strong>
+              <time>2025-09-14</time>
+              <p style="margin:6px 0 0">晴朗少雲的夜晚，您將有機會欣賞到「月光海」。不定期公布最佳觀賞日期與專屬攝影行程建議。</p>
+            </li>
+            <li>
+              <strong>環保倡議：自備盥洗用品享優惠</strong>
+              <time>2025-09-14</time>
+              <p style="margin:6px 0 0">響應地球永續，我們提供補充式沐浴乳與洗髮乳，自備牙刷與牙膏者可獲得咖啡折價券。</p>
+            </li>
+          </ul>
+        </article>
+        
+        <article class="card" id="rooms" style="margin-top:18px">
+          <h3>房型資訊</h3>
+          <div class="rooms">
+            <div class="room">
+              <div class="room-gallery">
+                <a href="#" class="img-link" data-img-src="nm-dreamy-seaview-a1.jpg" data-alt="夢幻山景房：雙人床與 180 度海景窗"><img src="nm-dreamy-seaview-a1.jpg" alt="夢幻山景房：雙人床與 180 度海景窗"></a>
+                <a href="#" class="img-link" data-img-src="nm-dreamy-seaview-a2.jpg" data-alt="夢幻山景房：房間內看見的海岸夜景"><img src="nm-dreamy-seaview-a2.jpg" alt="夢幻山景房：房間內看見的海岸夜景"></a>
+              </div>
+              <div class="info">
+                <h4>夢幻山景房</h4>
+                <p>180度廣闊海景，適合情侶或好友入住。房內配有頂級寢具與專屬海景窗，享受寧靜浪漫的桃花島海邊假期。</p>
+                <p style="margin-top:6px;color:var(--muted)">價格：NT$3,600 起（含在地特色早餐）</p>
+              </div>
+            </div>
+            <div class="room">
+              <div class="room-gallery">
+                <a href="#" class="img-link" data-img-src="nm-mountain-ocean-view-b1.jpg" data-alt="山海景觀房：兩張單人床與山海景觀陽台"><img src="nm-mountain-ocean-view-b1.jpg" alt="山海景觀房：兩張單人床與山海景觀陽台"></a>
+                <a href="#" class="img-link" data-img-src="nm-mountain-ocean-view-b2.jpg" data-alt="山海景觀房：從陽台眺望的夕陽美景"><img src="nm-mountain-ocean-view-b2.jpg" alt="山海景觀房：從陽台眺望的夕陽美景"></a>
+              </div>
+              <div class="info">
+                <h4>山海景觀房</h4>
+                <p>適合家人或好友入住。房內備有舒適單人床兩張，可彈性加床。讓您同時享受桃花島的綠意山景與蔚藍海景。</p>
+                <p style="margin-top:6px;color:var(--muted)">價格：NT$4,800 起（含早餐）</p>
+              </div>
+            </div>
+            <div class="room">
+              <div class="room-gallery">
+                <a href="#" class="img-link" data-img-src="nm-sky-balcony-c1.jpg" data-alt="天空陽台家庭房：寬敞四人房與獨立陽台"><img src="nm-sky-balcony-c1.jpg" alt="天空陽台家庭房：寬敞四人房與獨立陽台"></a>
+                <a href="#" class="img-link" data-img-src="nm-sky-balcony-c2.jpg" data-alt="天空陽台家庭房：陽台外的夕照與庭院"><img src="nm-sky-balcony-c2.jpg" alt="天空陽台家庭房：陽台外的夕照與庭院"></a>
+              </div>
+              <div class="info">
+                <h4>天空陽台家庭房</h4>
+                <p>專為家庭或朋友團體設計。專屬陽台與浴缸，擁綠意庭院景觀，房內備有舒適雙人床兩張。最適合慶祝紀念日與浪漫桃花島假期。</p>
+                <p style="margin-top:6px;color:var(--muted)">價格：NT$6,600 起（含早餐）</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="reviews" style="margin-top:18px">
+          <h3>口碑好評</h3>
+          <blockquote style="margin:0;padding:14px;border-left:4px solid #eee;background:#fafafa;border-radius:8px">「月光海真是美，千萬價格等級打造全新民宿，高檔又乾淨舒適，早餐色香味俱佳！」 — 朱先生</blockquote>
+          <blockquote style="margin:0;padding:14px;border-left:4px solid #eee;background:#fafafa;border-radius:8px">「老闆娘很熱心幫忙規劃行程，絕對值得再訪！」 — 劉小姐</blockquote>
+        </article>
+        <article class="card" id="deals" style="margin-top:18px">
+          <h3>優惠方案</h3>
+          <ul>
+            <li>平日連住兩晚以上，享 9 折優惠。</li>
+            <li>三人同行入住海景房，第 3 人享 5 折優惠。</li>
+            <li>生日當月入住，加贈精緻甜點與飲品。</li>
+          </ul>
+        </article>
+        
+        <article class="card" id="transport" style="margin-top:18px">
+          <h3>桃花島月光藍海交通指引與地圖</h3>
+          <p>月光藍海位於桃花島，距離主要車站約 10 分鐘車程。可預約接駁服務或自行開車前往，民宿提供免費停車位，步行 5 分鐘即可到達絕美海岸線。</p>
+          <div class="map" style="margin-top:10px">
+            <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!2m..." allowfullscreen></iframe>
+          </div>
+        </article>
+      </div>
+      <aside class="sidebar">
+        <div class="card" id="booking">
+          <h3>線上訂房需求單</h3>
+          <!-- 上下間格縮小一半 -->
+          <div style="margin: 6px 0; display: flex; gap: 16px;">
+            <a href="#" class="rules-link" data-target="booking-rules-lightbox">訂房須知</a>
+            <a href="#" class="rules-link" data-target="checkin-rules-lightbox">入住規定</a>
+          </div>
+          <form class="booking-form" id="bookingForm" action="https://formspree.io/f/mblabdyr" method="POST">
+            <label for="name">您的姓名</label>
+            <input type="text" id="name" name="姓名" required placeholder="請輸入姓名">
+            <label for="phone">您的手機</label>
+            <input type="tel" id="phone" name="手機" required placeholder="請輸入手機號碼">
+            <label for="email-input">您的 Email</label>
+            <input type="email" id="email-input" name="Email" required placeholder="example@gmail.com">
+            <input type="hidden" name="_replyto" value="email">
+            
+            <label for="checkin">入住日期</label>
+            <input type="date" id="checkin" name="入住日期" required>
+            <label for="checkout">退房日期</label>
+            <input type="date" id="checkout" name="退房日期" required>
+            
+            <p style="margin:5px 0 10px; font-size:13px; color:var(--dark); font-weight:600; padding:8px; background:#f0f6ff; border-radius:6px;">
+                價格參考：夢幻山景房 NT$3,600起 / 山海景觀房 NT$4,800起 / 天空陽台家庭房 NT$6,600起
+                <span style="display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:4px;">(實際價格以電話/Email確認為準，假日或特殊節日價格可能不同)</span>
+            </p>
+
+            <label for="room">選擇房型</label>
+            <select id="room" name="選擇房型" required>
+              <option value="夢幻山景房" data-price-key="Dreamy">夢幻山景房</option>
+              <option value="山海景觀房" data-price-key="Mountain">山海景觀房</option>
+              <option value="天空陽台家庭房" data-price-key="Sky">天空陽台家庭房</option>
+            </select>
+            <label for="guests">入住人數</label>
+            <input type="number" id="guests" name="入住人數" min="1" max="6" value="2" required>
+            
+            <label style="margin-top:10px;">加購服務 (選填)</label>
+            <div class="addon-item">
+                <input type="checkbox" id="addon-shuttle" name="加購：來回接送" value="是">
+                <label for="addon-shuttle">高鐵/車站來回接送服務 (+NT$600)</label>
+            </div>
+            
+            <label for="notes" style="margin-top:10px;">特殊需求/備註</label>
+            <textarea id="notes" name="特殊需求備註" rows="3" placeholder="例如：素食早餐、嬰兒床需求、預計抵達時間..."></textarea>
+            
+            <div class="total-display">
+                <span>預估房費總計 (平日價)</span>
+                <span class="total-amount" id="booking-total">NT$ 0</span>
+            </div>
+            <p style="font-size:12px; color:var(--muted); margin: -5px 0 10px;">
+                <span style="color:var(--accent); font-weight:600;">* 價格為平日預估，僅供參考，不含假日加成。</span>
+            </p>
+
+            <button type="submit">送出訂房需求單</button>
+          </form>
+          
+          <p style="margin-top:10px;font-size:13px;color:var(--muted); line-height:1.5;">
+            ※ 本表單僅為**需求送出**，非正式訂單確認。<br>
+            我們會儘速以 Email 或電話與您**確認房源、價格及付訂事宜**。
+          </p>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h4>聯絡資訊</h4>
+          <p style="margin:6px 0">電話：09xx-xxx-xxx<br>Email：test@moonblue.com</p>
+          <h4 style="margin-top:12px">常見問題</h4>
+          <ul style="padding-left:18px;color:var(--muted)">
+            <li>入住時間：15:00 後</li>
+            <li>退房時間：11:00 前</li>
+            <li>不可攜帶寵物！</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h4>社群連結</h4>
+          <p>Line（請放上您的實際連結）</p>
+          <p>Facebook（請放上您的實際連結）</p>
+          <p>Instagram（請放上您的實際連結）</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-col">
+        <h4>月光藍海民宿（桃花島）</h4>
+        <p>地址：桃花島山高水長路途遙遠612號（範例）<br>電話：01-xxxxxxx / 手機：09xx-xxx-xxx</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速連結</h4>
+        <ul style="padding-left:18px;color:#c8d7f5">
+          <li><a href="#rooms" style="color:inherit">查看所有海景房型資訊</a></li>
+          <li><a href="#deals" style="color:inherit">當季優惠方案</a></li>
+          <li><a href="#booking" style="color:inherit">線上預訂桃花島住宿</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>營業資訊</h4>
+        <p>Check-in: 15:00｜Check-out: 11:00<br>Email: test@moonblue.com</p>
+      </div>
+    </div>
+  </footer>
+  <!-- 現有圖片燈箱 -->
+  <div id="lightbox" class="lightbox">
+    <span class="close">×</span>
+    <img src="" alt="">
+  </div>
+  <!-- 新增訂房須知燈箱 -->
+  <div id="booking-rules-lightbox" class="lightbox">
+    <span class="close">×</span>
+    <div class="lightbox-content" style="padding: 15px; max-width: 600px; max-height: 80%; overflow-y: auto;">
+      <h4 style="margin: 0 0 8px; color: var(--dark);">訂房須知</h4>
+      <ul style="padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.5;">
+        <li>1.住宿旅客均附贈免費來回接送服務。另有出租機車，每日500元(含油)，須出示機車駕照。</li>
+        <li>2.訂房之訂金為全額房價，請於訂房三日內完成付款(含訂房日)，若取消訂房，請主動告知。</li>
+        <li>3.訂房付款後，請來電告知"匯款帳號後五碼"，確定收到訂金後，將保留訂房。</li>
+        <li>4.櫃台只接受現金付款。</li>
+        <li>5.為維護其他房客住宿品質，我們不接受釣客以及攜帶寵物的客人，造成不便請見諒。</li>
+        <li>6.本店為環保民宿不提供一次性盥洗用品(如牙刷、牙膏、浴帽、梳子、刮鬍刀)請旅客自備。</li>
+        <li>xxxxxxxxxxxxxxxxxxxx</li>
+      <h4 style="margin: 0 0 8px; color: var(--dark);">訂房方式</h4>
+	    <li>1.網路訂房。</li>
+        <li>2.電話訂房 - 請撥手機：09xx-xxx-xxx (時間為早上7:30到晚上9:00)。</li>
+        <li>3.轉帳匯款銀行- xx銀行xx分行 (代號xxx)  // 帳號 - xxx-xxx-xxx-xxx  //  戶名 - xxx。</li>
+		<li>xxxxxxxxxxxxxxxxxxxx</li>
+      <h4 style="margin: 0 0 8px; color: var(--dark);">退費及延期</h4>
+	    <li>1.於住宿當日或前日取消訂房者(不得延期)，扣除訂金100%(自住宿日起算)。</li>
+        <li>2.於住宿前2 - 6日取消訂房或延期者，扣除已付訂金70%(自住宿日起算)。</li>
+        <li>3.於住宿前7-14日取消訂房或延期者，扣除已付訂金50%(自住宿日起算)。</li>
+	    <li>4.於住宿前15日取消訂房者，可退全額訂金(自住宿日起算，但須扣除100元手續費)。</li>
+        <li>5.延期保留效期為6個月，只限延期一次，若逾時保留時間，視同放棄(自住宿日起算)。</li>
+        <li>6.住宿日因不可抗力因素無法入住，得延期、保留、全額退費。以雙方所在地政府公佈為準。</li> 
+	    <li>7.下述情況收取100元手續費，其餘全額退費(請先來電，7日內附證明文件逾期恕不受理。</li>
+        <li>8.旅客本人因臨時軍事任務、附服役單位證明者。</li>
+        <li>9.旅客本人或直旁系血親罹病或身體不適，能檢附公立醫院診斷證明者。</li> 
+		<li>10.旅客本人或三等以內親屬過世，能檢附死亡證明或訃文者。</li>
+      </ul>
+    </div>
+  </div>
+  <!-- 新增入住規定燈箱 -->
+  <div id="checkin-rules-lightbox" class="lightbox">
+    <span class="close">×</span>
+    <div class="lightbox-content" style="padding: 15px; max-width: 600px; max-height: 80%; overflow-y: auto;">
+      <h4 style="margin: 0 0 8px; color: var(--dark);">入住規定</h4>
+      <ul style="padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.5;">
+        <li>1.入住Ckeck-IN時間為下午3點後(行李可先寄放)，退房Check-OUT時間為上午11點前。</li>
+        <li>2.逾時退房每小時加收500元，不滿1小時以1小時計算。</li>
+        <li>3.入住時請出示國民身分證辦理登記，同時結清住宿費，現金收費不提供刷卡及不收支票。</li>
+        <li>4.早餐採預約制，供應時間為早上7:30、08:00、8:30(早上7:30前或9:00後不供應餐點)。</li>
+        <li>5.加床方案：加床(加人)費用1000元 (每房限加1人)。</li>
+        <li>6.民宿全面禁菸，若在客房內吸菸及烹煮食物，將收取新台幣3,000元清潔費，感謝您的配合。</li>
+        <li>7.請勿大聲喧嘩，以免影響其他旅客住宿品質。</li>
+        <li>8.所有屬於本館之物品請勿攜出。</li>
+        <li>9.貴重物品請隨身攜帶，恕民宿不負保管責任。</li>
+        <li>10.使用陽台請注意安全，勿攀爬或倚靠欄杆。</li>
+      </ul>
+    </div>
+  </div>
+  <script src="nm-marquee_content.js"></script>
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t) t.scrollIntoView({behavior:'smooth',block:'start'});});});
+    
+    // 整合圖片燈箱和規則燈箱
+    const lightboxes = document.querySelectorAll('.lightbox');
+    document.querySelectorAll('.img-link, .rules-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.dataset.target || 'lightbox';
+        const lightbox = document.getElementById(targetId);
+        if (link.classList.contains('img-link')) {
+          const imgSrc = link.dataset.imgSrc;
+          const imgAlt = link.dataset.alt;
+          lightbox.querySelector('img').src = imgSrc;
+          lightbox.querySelector('img').alt = imgAlt;
+        }
+        lightbox.classList.add('open');
+      });
+    });
+    lightboxes.forEach(lightbox => {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target.matches('.close') || e.target.matches('.lightbox')) {
+          lightbox.classList.remove('open');
+        }
+      });
+    });
+
+    const header = document.querySelector('header');
+    const timerDisplay = document.querySelector('.timer');
+    const imageNavButtons = document.querySelectorAll('.image-nav button');
+    const images = ['nm-sunrise.jpg', 'nm-sea-of-clouds.jpg', 'nm-sunset.jpg', 'nm-starry-sky.jpg'];
+    const totalTimePerImage = 60;
+
+    let currentImageIndex = 0;
+    let timerInterval;
+    let timeLeft = totalTimePerImage;
+
+    function formatTime(seconds) {
+      const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const sec = (seconds % 60).toString().padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    function switchImage(index) {
+      currentImageIndex = index;
+      header.setAttribute('data-bg', currentImageIndex);
+      imageNavButtons.forEach(button => {
+        button.classList.remove('active');
+      });
+      imageNavButtons[currentImageIndex].classList.add('active');
+    }
+
+    function updateTimer() {
+      timeLeft--;
+      if (timeLeft <= 0) {
+        timeLeft = totalTimePerImage;
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        switchImage(currentImageIndex);
+      }
+      timerDisplay.textContent = formatTime(timeLeft);
+    }
+
+    switchImage(0);
+    timerInterval = setInterval(updateTimer, 1000);
+
+    imageNavButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const newIndex = parseInt(button.dataset.index);
+        switchImage(newIndex);
+      });
+    });
+
+    const nav = document.querySelector('.nav');
+    const SCROLL_THRESHOLD = 50;
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > SCROLL_THRESHOLD) {
+            nav.classList.add('nav-scrolled');
+        } else {
+            nav.classList.remove('nav-scrolled');
+        }
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const marqueeText = document.getElementById('marquee-text');
+        const pauseButton = document.getElementById('marquee-pause');
+        const playButton = document.getElementById('marquee-play');
+        const prevButton = document.getElementById('marquee-prev');
+        const nextButton = document.getElementById('marquee-next');
+        let currentMessageIndex = 0;
+        let marqueeInterval;
+
+        function updateMarquee() {
+            if (typeof marqueeConfig !== 'undefined' && marqueeConfig.messages && marqueeConfig.messages.length > 0) {
+                const message = marqueeConfig.messages[currentMessageIndex];
+                marqueeText.textContent = message.text;
+                marqueeText.style.color = message.color;
+                marqueeText.parentElement.style.background = message.background;
+
+                const textWidth = marqueeText.offsetWidth;
+                const containerWidth = marqueeText.parentElement.offsetWidth;
+                const endPosition = -(textWidth + containerWidth);
+
+                const styleSheet = document.styleSheets[0];
+                const keyframeName = `marquee-${currentMessageIndex}`;
+                const keyframeRule = `
+                    @keyframes ${keyframeName} {
+                        0% { transform: translateX(50%); }
+                        100% { transform: translateX(${endPosition}px); }
+                    }
+                `;
+                styleSheet.insertRule(keyframeRule, styleSheet.cssRules.length);
+
+                marqueeText.style.animation = `none`;
+                void marqueeText.offsetWidth;
+                marqueeText.style.animation = `${keyframeName} ${message.speed}s linear infinite`;
+            }
+        }
+
+        function startMarqueeCycle() {
+            if (marqueeConfig.messages.length > 1) {
+                marqueeInterval = setInterval(() => {
+                    currentMessageIndex = (currentMessageIndex + 1) % marqueeConfig.messages.length;
+                    updateMarquee();
+                }, marqueeConfig.cycleInterval * 1000);
+            }
+        }
+
+        if (marqueeText && typeof marqueeConfig !== 'undefined') {
+            updateMarquee();
+            startMarqueeCycle();
+
+            pauseButton.addEventListener('click', () => {
+                marqueeText.style.animationPlayState = 'paused';
+                pauseButton.style.display = 'none';
+                playButton.style.display = 'flex';
+                clearInterval(marqueeInterval);
+            });
+
+            playButton.addEventListener('click', () => {
+                marqueeText.style.animationPlayState = 'running';
+                pauseButton.style.display = 'flex';
+                playButton.style.display = 'none';
+                startMarqueeCycle();
+            });
+
+            prevButton.addEventListener('click', () => {
+                clearInterval(marqueeInterval);
+                currentMessageIndex = (currentMessageIndex - 1 + marqueeConfig.messages.length) % marqueeConfig.messages.length;
+                updateMarquee();
+                if (playButton.style.display === 'none') {
+                    startMarqueeCycle();
+                }
+            });
+
+            nextButton.addEventListener('click', () => {
+                clearInterval(marqueeInterval);
+                currentMessageIndex = (currentMessageIndex + 1) % marqueeConfig.messages.length;
+                updateMarquee();
+                if (playButton.style.display === 'none') {
+                    startMarqueeCycle();
+                }
+            });
+        }
+    });
+
+    const prices = {
+        Dreamy: 3600,
+        Mountain: 4800,
+        Sky: 6600,
+        Shuttle: 600
+    };
+
+    const bookingForm = document.getElementById('bookingForm');
+    const checkinDateInput = document.getElementById('checkin');
+    const checkoutDateInput = document.getElementById('checkout');
+    const roomSelect = document.getElementById('room');
+    const addonShuttle = document.getElementById('addon-shuttle');
+    const bookingTotalDisplay = document.getElementById('booking-total');
+
+    function calculateNights(checkin, checkout) {
+        const checkinDate = new Date(checkin);
+        const checkoutDate = new Date(checkout);
+        if (isNaN(checkinDate) || isNaN(checkoutDate)) return 0;
+        const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+        const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        return nights > 0 ? nights : 0;
+    }
+
+    function updateBookingTotal() {
+        const checkin = checkinDateInput.value;
+        const checkout = checkoutDateInput.value;
+        const isShuttleSelected = addonShuttle.checked;
+        const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+        const selectedRoomKey = selectedOption.getAttribute('data-price-key');
+        const nights = calculateNights(checkin, checkout);
+        let subtotal = nights > 0 && prices[selectedRoomKey] ? prices[selectedRoomKey] * nights : 0;
+        let addonFee = isShuttleSelected ? prices.Shuttle : 0;
+        const total = subtotal + addonFee;
+        bookingTotalDisplay.textContent = total > 0 ? total.toLocaleString('zh-TW', { style: 'currency', currency: 'TWD', minimumFractionDigits: 0 }) : 'NT$ 0';
+    }
+
+    function validateForm(event) {
+        const checkin = checkinDateInput.value;
+        const checkout = checkoutDateInput.value;
+        if (!checkin || !checkout) return true;
+        const checkinDate = new Date(checkin);
+        const checkoutDate = new Date(checkout);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (checkinDate.getTime() < today.getTime()) {
+            alert('❌ 入住日期不能選擇今天或過去的日期，請重新選擇。');
+            event.preventDefault();
+            return false;
+        }
+        if (checkoutDate.getTime() <= checkinDate.getTime()) {
+            alert('❌ 退房日期必須晚於入住日期，請確認您的住宿天數。');
+            event.preventDefault();
+            return false;
+        }
+        const nights = calculateNights(checkin, checkout);
+        if (nights < 1) {
+            alert('❌ 系統偵測到入住晚數不足一晚，請確認日期選擇是否正確。');
+            event.preventDefault();
+            return false;
+        }
+        return true;
+    }
+
+    checkinDateInput.addEventListener('change', updateBookingTotal);
+    checkoutDateInput.addEventListener('change', updateBookingTotal);
+    roomSelect.addEventListener('change', updateBookingTotal);
+    addonShuttle.addEventListener('change', updateBookingTotal);
+    document.addEventListener('DOMContentLoaded', updateBookingTotal);
+  </script>
+</body>
+</html>
